@@ -84,4 +84,22 @@ class ApiService {
 
     return jsonDecode(response.body);
   }
+
+  static Future<List<dynamic>> searchStudents(String query) async {
+    final uri = Uri.parse('$baseUrl/search.php?query=$query');
+
+    final response = await http.get(uri);
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+
+      if (data['status'] == 'success') {
+        return data['data'];
+      } else {
+        return [];
+      }
+    } else {
+      return [];
+    }
+  }
 }
